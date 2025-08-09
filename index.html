@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Jornada do Guerreiro Matemático</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<link href="https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap" rel="stylesheet">
+<body>
+    <!-- Tela Inicial -->
+    <div id="telaInicial" class="tela">
+        <audio id="musicaFundo" loop>
+            <source src="iniciomedieval.mp3" type="audio/mp3">
+        </audio>
+        <button id="btnInstrucoes" class="btn-instrucoes">INSTRUÇÕES</button>
+        <button id="btnRevisao" class="btn-instrucoes">REVISÃO</button>
+        <button id="btnApresentacao" class="btn-instrucoes">APRESENTAÇÃO</button>
+        <h1>A Jornada do Guerreiro Matemático</h1>
+        <img src="images/tabuada.png" alt="Tabuada" class="imagem-fundo fullscreen">
+        <button id="btnIniciar">INICIAR</button>
+        <img src="images/ATlogo.png" alt="ATLogo" class="logo-at">
+        <p class="creditos" style="font-size: 1.5em; font-weight: bold; color: #000000;">Criado por Alexandre Tolentino@2025</p>
+    </div>
+
+    <div id="telaApresentacao" class="tela" style="display: none;">
+        <div class="apresentacao-container">
+            <h2 style="text-align: center;">Apresentação</h2>
+        <div class="apresentacao-content" style="text-align: justify;">
+            <p>Bem-vindo à "Jornada do Guerreiro Matemático"!</p>
+
+            <p>Este jogo é um produto da pesquisa acadêmica de Alexandre Pereira Tolentino, sob a orientação do Prof. Dr. Humberto Xavier, no Mestrado de Governança e Transformação Digital da Universidade Federal do Tocantins (UFT).</p>
+
+            <p>A proposta pedagógica do jogo está alinhada ao Documento Curricular do Tocantins (DCT-TO) e à Matriz Curricular de Matemática do Ensino Médio, contemplando habilidades essenciais para o desenvolvimento lógico-matemático dos estudantes da rede pública do Tocantins.</p>
+
+            <h3>📌 Sobre a Gamificação</h3>
+            <p>A Jornada do Guerreiro Matemático é um jogo que inicia desenvolvendo às habilidades na tabuada e se dá sequência ao RPG interativo que desafia os jogadores a resolverem problemas matemáticos dentro de uma narrativa envolvente. A cada acerto, o estudante avança na jornada, utilizando o conhecimento matemático para superar desafios e conquistar novos objetivos.</p>
+
+            <h3>🎯 Habilidades e Descritores Trabalhados</h3>
+            <p>Os desafios do jogo abordam conceitos essenciais da Matemática, sendo estruturados conforme as seguintes habilidades e descritores da Matriz de Referência do Tocantins:</p>
+
+            <h4>Sequências Numéricas e Padrões Matemáticos</h4>
+            <ul>
+                <li>Habilidade (EM13MAT501): Investigar relações entre números expressos em tabelas e padrões numéricos.</li>
+                <li>Descritor D18: Reconhecer expressões algébricas que representam padrões.</li>
+            </ul>
+
+            <h4>Operações Básicas: Multiplicação, Divisão e Expressões Algébricas</h4>
+            <ul>
+                <li>Habilidade (EM13MAT302): Construção de modelos matemáticos empregando funções polinomiais do 1º grau.</li>
+                <li>Descritor D19: Resolver problemas envolvendo funções do 1º grau.</li>
+                <li>Descritor D24: Reconhecer representações algébricas de funções.</li>
+            </ul>
+
+            <h4>Proporcionalidade e Variação de Grandezas</h4>
+            <ul>
+                <li>Habilidade (EM13MAT314): Resolver e elaborar problemas que envolvem grandezas determinadas pela razão ou pelo produto de outras.</li>
+                <li>Descritor D15: Resolver problemas que envolvem variação proporcional direta ou inversa.</li>
+            </ul>
+
+            <h4>Cálculo Financeiro e Problemas do Cotidiano</h4>
+            <ul>
+                <li>Habilidade (EM13MAT203): Aplicar conceitos matemáticos no planejamento e análise de ações financeiras.</li>
+            </ul>
+
+            <h4>Interpretação de Dados e Raciocínio Lógico</h4>
+            <ul>
+                <li>Habilidade (EM13MAT101): Interpretar criticamente situações econômicas e sociais que envolvem gráficos e variação de grandezas.</li>
+            </ul>
+
+            <h3>📚 Interdisciplinaridade: Matemática e Língua Portuguesa</h3>
+            <p>Além do desenvolvimento matemático, o jogo também integra habilidades de Língua Portuguesa, pois os estudantes precisam:</p>
+            <ul>
+                <li>✅ Interpretar textos e enunciados matemáticos com precisão;</li>
+                <li>✅ Analisar informações e estruturar raciocínios lógicos para a resolução de problemas;</li>
+                <li>✅ Relacionar conteúdos matemáticos com narrativas, fortalecendo a leitura crítica e a compreensão textual.</li>
+            </ul>
+
+            <h3>📊 Objetivo da Pesquisa</h3>
+            <p>Este jogo faz parte de um estudo que investiga o impacto da gamificação no ensino da Matemática em comparação com o método tradicional. A proposta visa demonstrar como uma experiência interativa pode estimular a aprendizagem, o engajamento e a autonomia dos estudantes, contribuindo para o fortalecimento do ensino da Matemática na rede pública.</p>
+
+            <p>Prepare-se para embarcar nesta jornada de conhecimento, onde a Matemática se transforma em uma aventura épica! 🚀</p>
+        </div>
+        <div class="botao-voltar-container">
+            <button id="btnVoltarApresentacao" class="btn-voltar">VOLTAR</button>
+        </div>
+    </div>
+</div>
+        
+
+    <!-- Tela de Configuração -->
+    <div id="telaConfiguracao" class="tela config-container" style="display: none;">
+        <audio id="musicaFundo" loop>
+            <source src="iniciomedieval.mp3" type="audio/mp3">
+        </audio>
+        <video class="background-video" autoplay muted loop playsinline>
+            <source src="videos/cavalo.mp4" type="video/mp4">
+        </video>
+        
+        <div class="config-container">
+            <h2>Insira aqui a quantidade de questões que deseja.<br>
+                Assim a quantidade escolhida é o número de tabuada que deverá responder.</h2>
+            
+            <p class="texto-medieval-explicativo">
+                Para que você possa seguir a jornada precisamos saber se é um cavaleiro escolhido. 
+                Acerte acima de 50% das questões e mostrará seu valor e apto a salvar a princesa.
+            </p>
+            
+            <div class="input-group">
+                <input type="number" id="numQuestoesConfig" min="1" max="50" placeholder="Quantidade de questões">
+            </div>
+            
+            <div class="input-group">
+                <input type="text" id="nomeJogador" placeholder="Digite seu nome">
+            </div>
+            
+            <div class="input-group">
+                <input type="number" id="idadeJogador" name="idade" min="1" max="120" placeholder="Digite sua idade">
+            </div>
+            
+            <button id="btnComecar" class="btn-comecar">VAMOS COMEÇAR</button>
+        </div>
+    </div>
+
+    <!-- Tela do Jogo -->
+    <div id="telaJogo" class="tela" style="display: none;">
+        <video class="background-video-tabuada" autoplay muted loop playsinline>
+            <source src="videos/cavalo preto.mp4" type="video/mp4">
+        </video>
+
+        <div class="cabecalho">
+            <h2>VAMOS TESTAR SEU CONHECIMENTO DA TABUADA</h2>
+            <div class="pontuacao">
+                <span>Pontuação: </span>
+                <span id="pontos">0</span>
+            </div>
+        </div>
+
+        <div class="area-jogo">
+            <div id="questao" class="questao"></div>
+            <input type="number" id="resposta" placeholder="Digite sua resposta">
+            <button id="btnEntrar" class="btn-medieval">Calcular</button>
+            <p id="mensagem"></p>
+        </div>
+    </div>
+
+    <!-- Tela Final -->
+    <div id="telaFinal" style="display: none;">
+        <div class="share-button">
+            <button id="btnCompartilhar" onclick="compartilharResultado()">Compartilhar</button>
+        </div>
+        <div id="resultadoFinal">
+            <h1>GAME OVER</h1>
+            <h2>Parabéns <span id="nomeJogadorFinal">!</span></h2>
+            <p>Você alcançou <span id="percentualAcertos">0</span>% de acertos.</p>
+            <p>Continue assim, você está no caminho certo!</p>
+            <p>Sua pontuação foi: <span id="pontuacaoFinal">0</span> pontos</p>
+            <p>Total de questões respondidas: <span id="totalQuestoes">0</span></p>
+        </div>
+        <div class="botoes-finais">
+            <button id="btnIniciarJornada" style="display: none;" onclick="iniciarJornada()">Agora comece a jornada</button>
+            <button id="btnVoltar" onclick="window.location.reload()">Voltar</button>
+        </div>
+    </div>
+
+    <!-- Nova tela para a Jornada do Guerreiro -->
+    <div id="telaJornada" class="tela" style="display: none;">
+        <div class="cabecalho-jornada">
+            <div class="pontuacao-jornada">
+                <span>Pontuação: </span>
+                <span id="pontosJornada">0</span>
+            </div>
+            <div class="progresso-jornada">
+                <span>Questão: </span>
+                <span id="questaoAtual">1</span>/10
+            </div>
+        </div>
+        
+        <div class="conteudo-jornada">
+            <div class="narrativa" id="narrativa">
+                <!-- Conteúdo da narrativa -->
+            </div>
+            <div class="pergunta" id="pergunta">
+                <!-- Conteúdo da pergunta -->
+            </div>
+            <div class="opcoes">
+                <button class="opcao" data-opcao="A"></button>
+                <button class="opcao" data-opcao="B"></button>
+                <button class="opcao" data-opcao="C"></button>
+                <button class="opcao" data-opcao="D"></button>
+            </div>
+            <div id="feedback" class="feedback">
+                <!-- Conteúdo do feedback -->
+            </div>
+            <button class="btn-seguir">Seguir</button>
+        </div>
+    </div>
+
+    <!-- Tela Final da Jornada -->
+    <div id="telaFinalJornada" class="tela" style="display: none;">
+        <h1>Fim da Jornada</h1>
+        <div class="imagem-final">
+            <img src="images/final.png" alt="Final da Jornada" class="imagem-conclusao">
+        </div>
+        <div id="resultadoJornada">
+            <h2>Parabéns <span id="nomeJogadorJornada"></span>!</h2>
+            <p>Pontuação Final: <span id="pontuacaoFinalJornada">0</span></p>
+            <p>Acertos: <span id="acertosJornada">0</span>/10</p>
+            <div id="mensagemFinal"></div>
+        </div>
+        <div class="botoes-compartilhar">
+            <button onclick="compartilharWhatsApp()">Compartilhar no WhatsApp</button>
+            <button onclick="compartilharEmail()">Compartilhar por Email</button>
+        </div>
+        <div class="botoes-acao">
+            <button id="btnVoltar" onclick="finalizarECompartilhar()">Voltar ao Início</button>
+        </div>
+    </div>
+
+    <!-- Tela de Introdução da História -->
+    <div id="telaHistoria" class="tela" style="display: none;">
+        <audio id="musicaJornada" loop>
+            <source src="fantasy.mp3" type="audio/mp3">
+        </audio>
+        <div class="cabecalho-historia">
+            <h2>A Jornada do Guerreiro - O Resgate da Princesa Elara</h2>
+        </div>
+        <div class="conteudo-historia">
+            <div class="texto-historia" id="textoHistoria">
+                O Reino de Eldoria já foi um lugar de paz e prosperidade, até que uma sombra se abateu sobre suas terras. O temido Dragão Sombrio, Zathor, desceu dos céus em uma noite de tempestade e sequestrou a princesa Elara, levando-a para a impenetrável Fortaleza Sombria. Cercada por névoas encantadas e protegida por criaturas sombrias, essa fortaleza é considerada inalcançável.
+
+                Os sábios do reino buscaram um herói, alguém com coragem e inteligência para desafiar as provações que aguardam pelo caminho. Você, <span id="nomeJogadorHistoria"></span>, foi o(a) escolhido(a).
+
+                Com uma espada encantada que se fortalece com o conhecimento e um mapa místico que revela segredos apenas para os sábios, sua missão é clara: enfrentar os desafios, atravessar os perigos e libertar a princesa Elara.
+
+                Mas saiba que essa jornada não será fácil. Somente aqueles que demonstrarem sabedoria e destreza poderão completar essa missão. Agora, respire fundo e dê seu primeiro passo. O destino do reino está em suas mãos.
+            </div>
+            <div class="botao-container">
+                <button class="btn-comecar-jornada" onclick="iniciarDesafiosJornada()">Começar sua Jornada</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Narrativa do Capítulo -->
+    <div id="telaNarrativaCapitulo" class="tela" style="display: none;">
+        <div class="cabecalho-narrativa">
+            <h2 id="tituloCapitulo"></h2>
+        </div>
+        <div class="conteudo-narrativa">
+            <div class="texto-narrativa" id="textoCapitulo"></div>
+            <img id="imagemCapitulo" src="" alt="Imagem do capítulo" class="imagem-capitulo">
+            <button class="btn-proximo" onclick="mostrarDesafio()">Seguir para o Desafio</button>
+        </div>
+    </div>
+
+    <!-- Formulário oculto para o Netlify Forms -->
+    <form name="resultados-jogo" netlify netlify-honeypot="bot-field" hidden>
+        <input type="text" name="tipo" />
+        <input type="text" name="nome" />
+        <input type="text" name="idade" />
+        <input type="number" name="totalQuestoes" />
+        <input type="number" name="acertos" />
+        <input type="number" name="pontuacao" />
+        <input type="text" name="percentualAcertos" />
+        <input type="text" name="data" />
+        <input type="text" name="detalhes" />
+    </form>
+
+    <script src="jornada-data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
